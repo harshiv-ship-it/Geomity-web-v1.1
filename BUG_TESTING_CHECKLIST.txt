@@ -1,0 +1,38 @@
+GEOMITY v1.1 — FINAL BUG TESTING CHECKLIST
+CROW DEVELOPERS
+
+STATIC CHECKS
+[PASS] JavaScript syntax: frontend/script.js
+[PASS] JavaScript syntax: frontend/game/game.js
+[PASS] Gameplay HTML references required game element IDs
+[PASS] Main menu HTML references required menu element IDs
+[PASS] Six original MP3 files present
+[PASS] Music controller references all six existing MP3 filenames
+[PASS] Eight map definitions / generated map registrations present
+[PASS] Generated Maps 6–8: all open cells reachable in deterministic connectivity test
+[PASS] Android joystick markup and event handlers present
+[PASS] Jumpscare overlay markup, styling and trigger present
+[PASS] Sensitivity setting wired to Windows and Android look controls
+[PASS] Progress cap and map-completion logic use MAPS.length
+[PASS] Relative asset paths resolve within the ZIP structure
+
+AUTOMATED BROWSER TEST NOTE
+[BLOCKED] Headless browser navigation was blocked by the execution environment; no browser gameplay pass is claimed.
+
+MANUAL DEVICE TESTS — NOT YET VERIFIED
+[ ] Windows: start menu -> device select -> map select -> gameplay
+[ ] Windows: WASD, mouse-look, flashlight, pause, resume and exit
+[ ] Windows: test sensitivity at 50%, 100% and 150%
+[ ] Android: select Android and rotate to landscape
+[ ] Android: joystick movement and simultaneous camera look
+[ ] Android: flashlight and pause controls
+[ ] Android: test sensitivity at 50%, 100% and 150%
+[ ] Complete Maps 1–8 and verify each next map unlocks
+[ ] Verify fragments and exit placement on every map
+[ ] Verify proximity scare does not block movement or cause repeated flashing
+[ ] Verify monster pathfinding on generated Maps 6–8
+[ ] Verify all six music tracks and later-map music reuse
+[ ] Verify settings and progress after reload
+[ ] Test deployment on GitHub Pages
+
+Do not mark manual tests complete until performed on the target browser/device.

@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#020203">
+    <title>GEOMITY v1.1 — A Horror Shape</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+    <canvas id="game"></canvas>
+
+    <!-- DEVICE SELECTION -->
+    <div id="device-screen" class="screen">
+        <div class="overlay-panel">
+            <div class="eyebrow">CROW DEVELOPERS PRESENTS</div>
+            <h1>GEOMITY</h1>
+            <p class="subtitle">A HORROR SHAPE</p>
+            <h2 class="device-heading">WHICH DEVICE ARE YOU PLAYING ON?</h2>
+
+            <div class="device-options">
+                <button id="android-button" class="device-button">
+                    <span class="device-icon">▯</span>
+                    <span>ANDROID</span>
+                    <small>TOUCHSCREEN CONTROLS</small>
+                </button>
+
+                <button id="windows-button" class="device-button">
+                    <span class="device-icon">▦</span>
+                    <span>WINDOWS</span>
+                    <small>KEYBOARD + MOUSE</small>
+                </button>
+            </div>
+
+            <div class="overlay-footer">CROW DEVELOPERS</div>
+        </div>
+    </div>
+
+    <!-- ANDROID LANDSCAPE INSTRUCTION -->
+    <div id="orientation-screen" class="screen hidden">
+        <div class="overlay-panel">
+            <div class="eyebrow">ANDROID MODE</div>
+            <div class="rotate-symbol">↻</div>
+            <h2>ROTATE YOUR DEVICE</h2>
+            <p id="orientation-message">
+                Please turn your phone sideways to landscape mode to play GEOMITY.
+            </p>
+        </div>
+    </div>
+
+    <!-- GAME HUD -->
+    <div id="hud">
+        <div class="hud-top">
+            <div class="brand">GEOMITY <span>V1.1</span></div>
+            <div id="map-name">MAP 1: THE FORGOTTEN MAZE</div>
+            <div id="fragments">FRAGMENTS: 0 / 3</div>
+        </div>
+
+        <div id="message">FIND THE THREE ENERGY FRAGMENTS</div>
+        <div id="crosshair">+</div>
+
+        <div id="hint">
+            WASD: MOVE | MOUSE: LOOK | F: FLASHLIGHT | ESC: PAUSE
+        </div>
+    </div>
+
+    <!-- ANDROID TOUCH CONTROLS -->
+    <div id="touch-controls" class="hidden">
+        <div id="joystick-zone" aria-label="Movement joystick">
+            <div class="joystick-ring"></div>
+            <div id="joystick-knob"></div>
+        </div>
+
+        <div class="touch-actions">
+            <button id="touch-collect" class="touch-button action-button" type="button">
+                COLLECT
+            </button>
+
+            <button id="touch-exit" class="touch-button action-button" type="button">
+                OPEN EXIT
+            </button>
+
+            <button id="touch-flashlight" class="touch-button action-button" type="button">
+                LIGHT
+            </button>
+
+            <button id="touch-pause" class="touch-button action-button" type="button">
+                PAUSE
+            </button>
+        </div>
+
+        <div id="touch-look-hint">DRAG THE SCREEN TO LOOK</div>
+    </div>
+
+    <!-- MAP SELECTION: ONE MAP AT A TIME -->
+    <div id="map-screen" class="screen hidden">
+        <div class="map-panel">
+
+            <div class="eyebrow">CROW DEVELOPERS PRESENTS</div>
+
+            <h1>GEOMITY</h1>
+            <p class="subtitle">A HORROR SHAPE</p>
+
+            <h2>SELECT YOUR MAP</h2>
+
+            <p class="map-description">
+                Complete each map to unlock the next challenge.
+            </p>
+
+            <div class="map-carousel">
+
+                <button
+                    type="button"
+                    id="map-prev-button"
+                    class="map-nav-button"
+                    aria-label="Previous map">
+                    &#10094;
+                </button>
+
+                <div class="map-preview" aria-live="polite">
+
+                    <div
+                        class="map-preview-number"
+                        id="map-preview-number">
+                        MAP 1 OF 5
+                    </div>
+
+                    <div
+                        class="map-preview-symbol"
+                        id="map-preview-symbol">
+                        01
+                    </div>
+
+                    <h3 id="map-preview-title">
+                        THE FORGOTTEN MAZE
+                    </h3>
+
+                    <p
+                        class="map-preview-difficulty"
+                        id="map-preview-difficulty">
+                        EASY
+                    </p>
+
+                    <p
+                        class="map-preview-status unlocked"
+                        id="map-preview-status">
+                        UNLOCKED
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="map-next-button"
+                    class="map-nav-button"
+                    aria-label="Next map">
+                    &#10095;
+                </button>
+
+            </div>
+
+            <button
+                type="button"
+                id="map-play-button"
+                class="map-play-button">
+                PLAY MAP
+            </button>
+
+            <button
+                id="map-exit-button"
+                class="map-exit-button">
+                EXIT TO MAIN MENU
+            </button>
+
+            <div class="overlay-footer">CROW DEVELOPERS</div>
+
+        </div>
+    </div>
+
+    <!-- PROXIMITY JUMPSCARE EFFECT -->
+    <div id="jumpscare-overlay" aria-hidden="true">
+        <div class="scare-silhouette"><span></span><span></span></div>
+        <div class="scare-caption">IT FOUND YOU</div>
+    </div>
+
+    <!-- INTRODUCTION / PAUSE / RESULT -->
+    <div id="overlay" class="screen hidden">
+        <div class="overlay-panel">
+
+            <div class="eyebrow">A HORROR SHAPE</div>
+
+            <h1 id="result-title">GEOMITY</h1>
+
+            <p id="result-text">THE MAZE IS WAITING.</p>
+
+            <button id="start-button">
+                ENTER THE MAZE
+            </button>
+
+            <button id="exit-level-button" class="hidden">
+                EXIT LEVEL
+            </button>
+
+            <div class="overlay-footer">CROW DEVELOPERS</div>
+
+        </div>
+    </div>
+
+    <script src="../audio/music.js"></script>
+    <script src="game.js"></script>
+
+</body>
+</html>

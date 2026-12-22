@@ -1,0 +1,26 @@
+GEOMITY v1.1 — FEATURE STATUS
+CROW DEVELOPERS
+
+IMPLEMENTED IN THIS BUILD (STATIC CODE REVIEW)
+- Windows keyboard movement and mouse-look.
+- Android landscape mode and touch-look.
+- Android analog virtual movement joystick.
+- Eight maps total: the original five plus three generated connected maze maps.
+- Map unlock progression extended through Map 8.
+- New spectral monster rendering with animated movement/pulse effects.
+- Proximity-based, non-graphic jumpscare overlay with cooldown.
+- Existing fragment collection, exit, pathfinding, flashlight, pause and result systems retained.
+- Persistent look sensitivity setting (50%–150%) for Windows and Android.
+- Existing six music tracks retained; later maps reuse existing tracks.
+- Existing menu brightness and atmospheric-effects settings retained.
+
+NOT VERIFIED ON PHYSICAL DEVICES
+- Windows keyboard/mouse gameplay and pointer-lock behavior.
+- Android touch input, joystick multitouch, orientation and performance.
+- Full playthrough of all eight maps and progression persistence.
+- Browser audio autoplay behavior and all music transitions.
+- GitHub Pages deployment.
+
+IMPORTANT
+This file describes implemented code and static checks, not a claim that all device QA has passed.
+The project README was not used as a source of truth for implementation or completion status.
